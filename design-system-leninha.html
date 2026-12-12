@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leninha Doces Gourmet — Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Fonte principal: Klaristha Regular (Ekahermawan).
+   1) local(): usa a fonte instalada no computador.
+   2) url(): coloque aqui o .woff2 depois de comprar a licença de webfont. */
+@font-face {
+  font-family: 'Klaristha';
+  src: local('Klaristha Regular'), local('Klaristha-Regular'), local('Klaristha'),
+       url('fonts/Klaristha-Regular.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+
+/* =========================================================
+   LENINHA DOCES GOURMET — Design System v2.0
+   Base extraída de Dora Delights + identidade Leninha
+   ========================================================= */
+:root {
+  /* COLORS — base */
+  --color-bg: #FFF9F2;            /* creme: fundo do body */
+  --color-surface: #FFFFFF;       /* cards */
+  --color-espresso: #3B271E;      /* marrom do logo, início do degradê */
+  --color-primary: #5C3D2E;       /* cacau: texto + CTA */
+  --color-primary-hover: #4A3024; /* cacau escuro */
+  --color-accent: #E8A598;        /* rosé: destaques */
+  --color-accent-soft: #FDF2F0;   /* rosé claro: pílulas */
+  --color-blush: #E9CDC7;         /* rosé do selo Leninha */
+  --color-sand: #F4E8D8;          /* areia */
+  --color-whatsapp: #25D366;      /* verde: só WhatsApp */
+  --color-white: #FFFFFF;
+
+  /* COLORS — dourado */
+  --color-gold-deep: #9C7438;     /* dourado profundo */
+  --color-gold: #C9A063;          /* dourado */
+  --color-gold-light: #E8CF9A;    /* champanhe: brilho */
+
+  /* COLORS — texto (cacau com opacidade) */
+  --color-text: #5C3D2E;
+  --color-text-80: rgba(92, 61, 46, .8);
+  --color-text-70: rgba(92, 61, 46, .7);
+  --color-text-60: rgba(92, 61, 46, .6);
+  --color-text-40: rgba(92, 61, 46, .4);
+
+  /* COLORS — bordas */
+  --color-border-subtle: rgba(92, 61, 46, .05);
+  --color-border: rgba(92, 61, 46, .10);
+  --color-border-strong: rgba(92, 61, 46, .20);
+
+  /* GRADIENTS */
+  --gradient-cta: linear-gradient(110deg, #3B271E 0%, #5C3D2E 18%, #9C7438 38%, #D9B877 50%, #9C7438 62%, #5C3D2E 82%, #3B271E 100%);
+  --gradient-gold: linear-gradient(110deg, #9C7438 0%, #E8CF9A 50%, #9C7438 100%);
+  --gradient-gold-text: linear-gradient(100deg, #9C7438 0%, #C9A063 25%, #E8CF9A 45%, #C9A063 60%, #9C7438 80%, #C9A063 100%);
+  --gradient-shine: linear-gradient(100deg, transparent 0%, rgba(255, 244, 214, .75) 50%, transparent 100%);
+  --gradient-ripple: radial-gradient(circle, rgba(255, 238, 196, .85) 0%, rgba(232, 207, 154, .35) 40%, transparent 70%);
+
+  /* TYPOGRAPHY */
+  --font-display: 'Klaristha', 'Cormorant Garamond', Georgia, serif;  /* fonte principal */
+  --fw-display: 400;              /* Klaristha só tem Regular: nunca usar 600/700 */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --fw-light: 300; --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600; --fw-bold: 700;
+  --fs-2xs: 10px; --fs-xs: 12px; --fs-sm: 14px; --fs-base: 16px; --fs-lg: 18px;
+  --fs-xl: 20px; --fs-2xl: 24px; --fs-3xl: 30px; --fs-5xl: 48px; --fs-6xl: 60px; --fs-8xl: 92px;
+  --tracking-display: -0.02em;
+  --tracking-tight: -0.025em;
+  --tracking-eyebrow: 0.3em;
+  --leading-display: 1;
+  --leading-relaxed: 1.625;
+
+  /* SPACING — base 4px */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px;
+  --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px;
+  --space-16: 64px; --space-24: 96px; --space-32: 128px; --space-48: 192px;
+
+  /* RADIUS */
+  --radius-xs: 2px; --radius-lg: 16px; --radius-xl: 24px; --radius-2xl: 32px; --radius-3xl: 40px; --radius-full: 9999px;
+
+  /* SHADOWS */
+  --shadow-sm: 0 1px 2px 0 rgba(0,0,0,.05);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -2px rgba(0,0,0,.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0,0,0,.1), 0 8px 10px -6px rgba(0,0,0,.1);
+  --shadow-hero: 0 25px 50px -12px rgba(92,61,46,.18);
+  --shadow-premium: 0 8px 30px rgba(92,61,46,.04);
+  --shadow-premium-hover: 0 12px 40px rgba(92,61,46,.08);
+  --shadow-cta: 0 10px 24px -10px rgba(59,39,30,.55);
+  --shadow-glow-gold: 0 14px 34px -10px rgba(156,116,56,.6), 0 0 0 1px rgba(232,207,154,.25);
+
+  /* EFFECTS */
+  --blur-glass: 14px; --blur-chip: 4px; --blur-orb: 70px;
+
+  /* MOTION */
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-in-out: cubic-bezier(.4, 0, .2, 1);
+  --duration-fast: 150ms; --duration-base: 300ms; --duration-slow: 600ms; --duration-reveal: 900ms;
+  --shine-duration: 900ms;       /* luz que atravessa o botão */
+  --ripple-duration: 700ms;      /* brilho no ponto do toque */
+  --orb-duration: 34s;           /* manchas do fundo */
+  --stagger: 70ms;               /* atraso entre palavras do título */
+  --touch-light-radius: 120px;   /* raio da luz que segue o dedo no título */
+  --duration-touch-light: 400ms; /* luz acende/apaga */
+  --spark-duration: 800ms;       /* rastro dourado */
+
+  /* LAYOUT */
+  --container: 1280px; --header-height: 84px; --gutter: 24px; --section-y: 112px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+body { font-family: var(--font-sans); background: var(--color-bg); color: var(--color-text); -webkit-font-smoothing: antialiased; line-height: 1.5; overflow-x: hidden; }
+::selection { background: var(--color-gold); color: #fff; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+.container { max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
+main, header, footer { position: relative; z-index: 1; }
+
+/* =========================================================
+   FUNDO EM MOVIMENTO — manchas + poeira dourada
+   ========================================================= */
+.bg-motion { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.orb { position: absolute; border-radius: 50%; filter: blur(var(--blur-orb)); opacity: .55; will-change: transform; }
+.orb-1 { width: 520px; height: 520px; background: var(--color-blush); top: -120px; right: -80px; animation: drift-1 var(--orb-duration) ease-in-out infinite alternate; }
+.orb-2 { width: 460px; height: 460px; background: var(--color-gold-light); bottom: -140px; left: -100px; opacity: .45; animation: drift-2 calc(var(--orb-duration) * 1.2) ease-in-out infinite alternate; }
+.orb-3 { width: 380px; height: 380px; background: var(--color-sand); top: 40%; left: 35%; animation: drift-3 calc(var(--orb-duration) * .9) ease-in-out infinite alternate; }
+.orb-4 { width: 260px; height: 260px; background: var(--color-accent); top: 15%; left: 10%; opacity: .22; animation: drift-2 calc(var(--orb-duration) * 1.4) ease-in-out infinite alternate-reverse; }
+@keyframes drift-1 { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(-180px,140px) scale(1.15); } 100% { transform: translate(-60px,320px) scale(.95); } }
+@keyframes drift-2 { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(220px,-120px) scale(1.1); } 100% { transform: translate(380px,-40px) scale(.9); } }
+@keyframes drift-3 { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(-200px,-160px) scale(1.2); } 100% { transform: translate(160px,-60px) scale(1); } }
+#sparkles { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Barra de progresso de rolagem */
+.progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; background: var(--gradient-gold); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+
+/* =========================================================
+   BOTÕES — degradê marrom→dourado + luz ao tocar
+   ========================================================= */
+.btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); border-radius: var(--radius-full); font-family: inherit; font-weight: var(--fw-medium); letter-spacing: .01em; cursor: pointer; border: 1px solid transparent; white-space: nowrap; -webkit-tap-highlight-color: transparent; user-select: none;
+  transition: background-position var(--duration-slow) var(--ease-out), transform var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out), color var(--duration-base); }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn-sm { padding: 10px 22px; font-size: var(--fs-sm); }
+.btn-md { padding: 14px 26px; font-size: var(--fs-sm); }
+.btn-lg { padding: 17px 34px; font-size: var(--fs-base); }
+
+/* luz que atravessa (hover e toque) */
+.btn::before { content: ''; position: absolute; z-index: -1; top: 0; left: -80%; width: 55%; height: 100%; background: var(--gradient-shine); transform: skewX(-22deg); pointer-events: none; }
+.btn:hover::before, .btn.shine-run::before { animation: shine var(--shine-duration) var(--ease-out); }
+@keyframes shine { from { left: -80%; } to { left: 130%; } }
+
+/* brilho que nasce no ponto do toque */
+.ripple { position: absolute; z-index: -1; border-radius: 50%; background: var(--gradient-ripple); transform: translate(-50%,-50%) scale(0); pointer-events: none; animation: ripple var(--ripple-duration) var(--ease-out) forwards; }
+@keyframes ripple { to { transform: translate(-50%,-50%) scale(1); opacity: 0; } }
+
+.btn-primary { background: var(--gradient-cta); background-size: 220% 100%; background-position: 0% 50%; color: #fff; box-shadow: var(--shadow-cta); }
+.btn-primary:hover { background-position: 100% 50%; box-shadow: var(--shadow-glow-gold); transform: translateY(-2px); }
+.btn-primary:active { transform: translateY(0) scale(.97); }
+
+.btn-outline { color: var(--color-primary); border: 1.5px solid transparent; background: linear-gradient(var(--color-bg), var(--color-bg)) padding-box, var(--gradient-gold) border-box; }
+.btn-outline::after { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--gradient-cta); background-size: 220% 100%; opacity: 0; transition: opacity var(--duration-base); }
+.btn-outline:hover { color: #fff; transform: translateY(-2px); box-shadow: var(--shadow-glow-gold); }
+.btn-outline:hover::after { opacity: 1; }
+.btn-outline:active { transform: scale(.97); }
+
+.btn-soft { background: var(--color-bg); color: var(--color-primary); border-color: var(--color-border); }
+.btn-soft::after { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--gradient-cta); background-size: 220% 100%; opacity: 0; transition: opacity var(--duration-base); }
+.btn-soft:hover { color: #fff; border-color: transparent; box-shadow: var(--shadow-glow-gold); }
+.btn-soft:hover::after { opacity: 1; }
+
+.btn-whatsapp { background: var(--color-whatsapp); color: #fff; box-shadow: 0 10px 24px -10px rgba(37,211,102,.7); }
+.btn-whatsapp:hover { transform: translateY(-2px) scale(1.02); }
+
+.btn-icon { width: 44px; height: 44px; padding: 0; color: var(--color-primary); border: 1.5px solid transparent; background: linear-gradient(var(--color-bg), var(--color-bg)) padding-box, var(--gradient-gold) border-box; }
+.btn-icon::after { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--gradient-cta); background-size: 220% 100%; opacity: 0; transition: opacity var(--duration-base); }
+.btn-icon:hover { color: #fff; } .btn-icon:hover::after { opacity: 1; }
+
+/* =========================================================
+   TÍTULOS — revelação por palavra + brilho dourado
+   ========================================================= */
+.w { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0 .04em .14em; margin: 0 -.04em -.14em; }
+.wi { display: inline-block; transform: translateY(115%) rotate(4deg); transform-origin: 0 100%;
+  transition: transform var(--duration-reveal) var(--ease-out) calc(var(--i, 0) * var(--stagger)), --lr var(--duration-touch-light) var(--ease-out) 0s; }
+.in .wi { transform: none; }
+
+/* LUZ AO DESLIZAR O DEDO — um brilho dourado segue o dedo/mouse sobre o título.
+   Camada 1: a luz (radial em --lx/--ly, raio --lr). Camada 2: a cor base da palavra. */
+@property --lr { syntax: '<length>'; inherits: true; initial-value: 0px; }
+.lightable .wi, .gold-text {
+  --lx: -999px; --ly: -999px;
+  --glow: radial-gradient(circle var(--lr) at var(--lx) var(--ly), #FFF8E6 0%, #F3DDA8 25%, rgba(232,207,154,.55) 55%, rgba(232,207,154,0) 100%);
+  background-image: var(--glow), var(--base-layer, linear-gradient(var(--tone, #3B271E), var(--tone, #3B271E)));
+  background-size: 100% 100%, var(--base-size, 100% 100%);
+  background-position: 0 0, var(--base-pos, 0 0);
+  background-repeat: no-repeat;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.lightable { --lr: 0px; }
+.lightable.lit { --lr: var(--touch-light-radius); }
+.display.lightable.lit { --lr: calc(var(--touch-light-radius) * 1.4); }
+.gold-text { --base-layer: var(--gradient-gold-text); --base-size: 250% 100%; }
+.h2 .wi { --base-layer: linear-gradient(100deg, var(--color-primary) 0 40%, var(--color-gold) 47%, var(--color-gold-light) 50%, var(--color-gold) 53%, var(--color-primary) 60% 100%); --base-size: 300% 100%; --base-pos: 100% 0; }
+.h2.in .wi { animation: text-shimmer 1.6s var(--ease-in-out) both; animation-delay: calc(var(--i, 0) * var(--stagger) + 500ms); }
+@keyframes text-shimmer { from { background-position: 0 0, 100% 0; } to { background-position: 0 0, 0% 0; } }
+
+/* Luz que segue o dedo dentro do botão */
+.btn-glow { position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity var(--duration-base);
+  background: radial-gradient(circle 80px at var(--mx, 50%) var(--my, 50%), rgba(255,244,214,.7) 0%, rgba(232,207,154,.3) 45%, rgba(232,207,154,0) 75%); }
+.btn.lit .btn-glow { opacity: 1; }
+.btn.lit { box-shadow: var(--shadow-glow-gold); }
+
+/* Rastro de brilho dourado */
+.spark { position: fixed; z-index: 70; width: var(--s, 6px); height: var(--s, 6px); border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, #FFF8E6 0%, #E8CF9A 45%, rgba(232,207,154,0) 72%);
+  animation: spark var(--spark-duration) var(--ease-out) forwards; }
+@keyframes spark { from { transform: translate(-50%,-50%) scale(1); opacity: 1; }
+  to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.2); opacity: 0; } }
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+.header { position: fixed; inset: 0 0 auto; z-index: 50; background: rgba(255,249,242,.72); backdrop-filter: blur(var(--blur-glass)) saturate(140%); -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(140%); border-bottom: 1px solid var(--color-border-subtle); transition: box-shadow var(--duration-base); }
+.header.scrolled { box-shadow: 0 10px 30px -20px rgba(59,39,30,.35); }
+.header .container { height: var(--header-height); display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); }
+.logo { display: flex; align-items: center; gap: var(--space-3); }
+.seal { width: 48px; height: 48px; border-radius: 50%; background: var(--color-blush); border: 2px solid var(--color-espresso); display: grid; place-items: center; font-family: var(--font-display); font-weight: var(--fw-display);font-size: 22px; color: var(--color-espresso); box-shadow: inset 0 0 0 3px var(--color-blush), inset 0 0 0 4px rgba(59,39,30,.25); }
+.logo-text b { display: block; font-family: var(--font-display); font-weight: var(--fw-display); font-size: 28px; line-height: .9; color: var(--color-espresso); }
+.logo-text span { display: block; font-size: 9px; letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--color-gold-deep); margin-top: 4px; }
+.nav { display: flex; gap: var(--space-6); flex-wrap: wrap; }
+.nav a { position: relative; font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--color-text-70); transition: color var(--duration-fast); padding: 4px 0; }
+.nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--gradient-gold); transform: scaleX(0); transform-origin: right; transition: transform var(--duration-base) var(--ease-out); }
+.nav a:hover { color: var(--color-text); }
+.nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+@media (max-width: 1060px) { .nav { display: none; } }
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero { position: relative; padding: calc(var(--header-height) + 88px) 0 var(--space-24); }
+.hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: var(--space-16); align-items: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: var(--space-3); font-size: var(--fs-2xs); font-weight: var(--fw-semibold); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--color-gold-deep); }
+.eyebrow::before { content: ''; width: 36px; height: 1px; background: var(--gradient-gold); transform: scaleX(0); transform-origin: left; transition: transform 1s var(--ease-out) .2s; }
+.in .eyebrow::before, .eyebrow.in::before { transform: scaleX(1); }
+.display { font-family: var(--font-display); font-size: var(--fs-8xl); font-weight: var(--fw-display); letter-spacing: var(--tracking-display); line-height: var(--leading-display); margin: var(--space-6) 0 var(--space-8); color: var(--color-espresso); }
+#heroCopy { will-change: transform, opacity; }
+.lead { font-size: var(--fs-lg); color: var(--color-text-70); line-height: var(--leading-relaxed); max-width: 500px; margin-bottom: var(--space-10); }
+.hero-actions { display: flex; gap: var(--space-4); flex-wrap: wrap; }
+.hero-meta { display: flex; gap: var(--space-8); margin-top: var(--space-12); padding-top: var(--space-8); border-top: 1px solid var(--color-border); max-width: 480px; }
+.hero-meta b { display: block; font-family: var(--font-display); font-size: var(--fs-3xl); font-weight: var(--fw-display); color: var(--color-espresso); line-height: 1; }
+.hero-meta span { font-size: var(--fs-xs); color: var(--color-text-60); }
+.hero-art { position: relative; aspect-ratio: 4 / 5; will-change: transform; }
+.hero-img { position: absolute; inset: 0; border-radius: 240px 240px var(--radius-2xl) var(--radius-2xl); overflow: hidden; box-shadow: var(--shadow-hero); }
+.hero-img img { width: 100%; height: 115%; object-fit: cover; will-change: transform; }
+.hero-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(59,39,30,.35), transparent 45%); }
+.hero-frame { position: absolute; inset: -14px; border-radius: 254px 254px 44px 44px; border: 1px solid; border-color: rgba(201,160,99,.55); pointer-events: none; }
+.float-card { position: absolute; z-index: 2; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4) var(--space-3) var(--space-3); background: rgba(255,255,255,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: var(--radius-lg); box-shadow: var(--shadow-xl); }
+.float-card b { display: block; font-size: var(--fs-xs); font-weight: var(--fw-semibold); }
+.float-card i { display: block; font-style: normal; font-size: var(--fs-2xs); color: var(--color-text-60); }
+.icon-circle { width: 40px; height: 40px; border-radius: var(--radius-full); display: grid; place-items: center; flex: none; }
+.icon-circle svg { width: 20px; height: 20px; }
+.ic-rose { background: var(--color-accent-soft); color: var(--color-accent); }
+.ic-sand { background: var(--color-sand); color: var(--color-primary); }
+.ic-gold { background: var(--gradient-gold); color: #fff; }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.animate-float { animation: float 4s ease-in-out infinite; }
+.animate-float-delayed { animation: float 5s ease-in-out 1.5s infinite; }
+@media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } .display { font-size: var(--fs-6xl); } .hero-art { max-width: 460px; } }
+
+/* =========================================================
+   SEÇÕES
+   ========================================================= */
+.section { padding: var(--section-y) 0; position: relative; }
+.section.alt { background: rgba(255,255,255,.62); border-top: 1px solid var(--color-border-subtle); border-bottom: 1px solid var(--color-border-subtle); }
+.sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-6); margin-bottom: var(--space-12); flex-wrap: wrap; }
+.h2 { font-family: var(--font-display); font-size: var(--fs-6xl); font-weight: var(--fw-display); letter-spacing: var(--tracking-display); line-height: 1.02; margin: var(--space-4) 0; color: var(--color-espresso); }
+.sub { font-size: var(--fs-base); color: var(--color-text-60); max-width: 560px; }
+.h3 { font-size: var(--fs-lg); font-weight: var(--fw-medium); letter-spacing: var(--tracking-tight); margin-bottom: var(--space-2); }
+.label { font-size: var(--fs-xs); font-weight: var(--fw-medium); color: var(--color-gold-deep); display: flex; align-items: center; gap: var(--space-2); }
+.label svg { width: 16px; height: 16px; }
+.caption { font-size: var(--fs-xs); color: var(--color-text-60); }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--fs-xs); }
+.card { background: var(--color-surface); border-radius: var(--radius-2xl); box-shadow: var(--shadow-premium); transition: box-shadow var(--duration-base), transform var(--duration-base) var(--ease-out); }
+.card:hover { box-shadow: var(--shadow-premium-hover); }
+.panel { padding: var(--space-8); }
+.panel-title { font-size: var(--fs-sm); font-weight: var(--fw-semibold); margin-bottom: var(--space-6); display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); }
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease-out), transform .9s var(--ease-out); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* Código */
+.code { position: relative; margin-top: var(--space-6); background: var(--color-espresso); color: var(--color-bg); border-radius: var(--radius-xl); overflow: hidden; }
+.code::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--gradient-gold); }
+.code-bar { display: flex; justify-content: space-between; align-items: center; padding: var(--space-3) var(--space-5); border-bottom: 1px solid rgba(255,249,242,.08); font-size: var(--fs-xs); color: rgba(255,249,242,.55); }
+.code pre { padding: var(--space-5); overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; line-height: 1.7; max-height: 440px; }
+.code .c { color: var(--color-gold-light); opacity: .85; }
+.copy { font-family: inherit; font-size: var(--fs-2xs); font-weight: var(--fw-semibold); letter-spacing: .1em; padding: 6px 14px; border-radius: var(--radius-full); border: 1px solid rgba(232,207,154,.35); background: transparent; color: var(--color-gold-light); cursor: pointer; transition: all var(--duration-base); }
+.copy:hover { background: var(--gradient-gold); color: var(--color-espresso); border-color: transparent; }
+.copy.done { background: var(--color-whatsapp); border-color: var(--color-whatsapp); color: #fff; }
+
+/* Cores */
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--space-5); }
+.swatch { padding: var(--space-3); cursor: pointer; }
+.swatch:hover { transform: translateY(-4px); }
+.swatch .chip { height: 112px; border-radius: var(--radius-xl); margin-bottom: var(--space-4); border: 1px solid var(--color-border); display: flex; align-items: flex-end; padding: var(--space-3); }
+.swatch .name { font-size: var(--fs-sm); font-weight: var(--fw-medium); padding: 0 var(--space-2); }
+.swatch .meta { padding: 0 var(--space-2) var(--space-2); color: var(--color-text-60); }
+.gradient-bar { height: 88px; border-radius: var(--radius-full); box-shadow: var(--shadow-premium); display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-8); color: #fff; font-size: var(--fs-xs); font-family: ui-monospace, Menlo, monospace; }
+.ramp { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-2); }
+.ramp div { height: 56px; border-radius: var(--radius-lg); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; font-size: var(--fs-2xs); }
+
+/* Tipografia */
+.type-row { display: grid; grid-template-columns: 220px 1fr; gap: var(--space-6); align-items: baseline; padding: var(--space-6) 0; border-bottom: 1px solid var(--color-border); }
+.type-row:last-child { border-bottom: 0; }
+.type-meta b { display: block; font-size: var(--fs-sm); font-weight: var(--fw-medium); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); margin-bottom: var(--space-8); }
+.pair .card { padding: var(--space-10) var(--space-8); }
+.pair .big { font-size: 96px; line-height: 1; color: var(--color-espresso); margin-bottom: var(--space-4); }
+@media (max-width: 760px) { .type-row, .pair { grid-template-columns: 1fr; } }
+
+/* Espaço, raios, sombras */
+.space-row { display: flex; align-items: center; gap: var(--space-6); padding: var(--space-2) 0; }
+.space-row .tok { width: 110px; }
+.space-row .bar { height: 14px; background: var(--gradient-gold); border-radius: var(--radius-full); }
+.space-row .px { color: var(--color-text-60); }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-6); }
+.radius-box { height: 120px; background: var(--color-accent-soft); border: 1.5px solid var(--color-gold); margin-bottom: var(--space-4); }
+.shadow-box { height: 120px; background: #fff; border-radius: var(--radius-lg); margin-bottom: var(--space-4); display: grid; place-items: center; font-size: var(--fs-sm); font-weight: var(--fw-medium); }
+
+/* Movimento demo */
+.motion-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--space-6); }
+.motion-demo { height: 180px; border-radius: var(--radius-xl); background: var(--color-bg); position: relative; overflow: hidden; display: grid; place-items: center; margin-bottom: var(--space-5); border: 1px solid var(--color-border); }
+.motion-demo .orb { filter: blur(30px); opacity: .7; }
+.replay { font-family: var(--font-display); font-size: 42px; font-weight: var(--fw-display); color: var(--color-espresso); text-align: center; line-height: 1.05; }
+
+/* Componentes */
+.comp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: var(--space-8); }
+.stage { background: var(--color-bg); border-radius: var(--radius-xl); padding: var(--space-8); display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; justify-content: center; min-height: 160px; }
+.pill { display: inline-flex; align-items: center; gap: var(--space-2); padding: 6px 14px; border-radius: var(--radius-full); background: var(--color-accent-soft); color: var(--color-primary); font-size: var(--fs-xs); font-weight: var(--fw-medium); }
+.pill svg { width: 14px; height: 14px; color: var(--color-gold-deep); }
+.tag { display: inline-block; background: rgba(255,255,255,.92); backdrop-filter: blur(var(--blur-chip)); padding: 5px 12px; border-radius: var(--radius-full); font-size: var(--fs-xs); font-weight: var(--fw-medium); color: var(--color-primary); }
+.tag-gold { background: var(--gradient-gold); color: var(--color-espresso); }
+.tag-espresso { background: var(--color-espresso); color: var(--color-gold-light); }
+.tag-blush { background: var(--color-blush); color: var(--color-espresso); }
+.tag-green { background: rgba(37,211,102,.12); color: #128C4A; }
+.product { padding: var(--space-4); display: flex; flex-direction: column; }
+.product:hover { transform: translateY(-6px); }
+.product .media { position: relative; aspect-ratio: 1; border-radius: var(--radius-xl); overflow: hidden; margin-bottom: var(--space-6); background: var(--color-bg); }
+.product .media img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease-out); }
+.product:hover .media img { transform: scale(1.06); }
+.product .media .tag { position: absolute; top: 16px; left: 16px; }
+.product .body { padding: 0 var(--space-2) var(--space-2); display: flex; flex-direction: column; flex: 1; }
+.product .row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); margin-bottom: var(--space-2); }
+.product h4 { font-family: var(--font-display); font-size: 28px; font-weight: var(--fw-display); letter-spacing: var(--tracking-display); color: var(--color-espresso); line-height: 1.1; }
+.price { font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--color-gold-deep); text-transform: uppercase; letter-spacing: .1em; white-space: nowrap; }
+.product p { font-size: var(--fs-sm); color: var(--color-text-60); margin-bottom: var(--space-6); flex: 1; }
+.product .btn { width: 100%; }
+.products { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-6); }
+.feature { text-align: center; padding: var(--space-6); border-radius: var(--radius-lg); transition: background var(--duration-base); display: flex; flex-direction: column; align-items: center; }
+.feature:hover { background: #fff; }
+.feature .icon-circle { width: 60px; height: 60px; margin-bottom: var(--space-4); }
+.feature .icon-circle svg { width: 28px; height: 28px; }
+.feature p { font-size: var(--fs-sm); color: var(--color-text-60); }
+.step { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.step .box { position: relative; width: 68px; height: 68px; border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--color-border); display: grid; place-items: center; margin-bottom: var(--space-6); box-shadow: var(--shadow-sm); transition: transform var(--duration-base) var(--ease-out); }
+.step:hover .box { transform: scale(1.1) rotate(-3deg); }
+.step .box svg { width: 30px; height: 30px; }
+.step .n { position: absolute; top: -12px; right: -12px; width: 26px; height: 26px; border-radius: 50%; background: var(--gradient-gold); color: var(--color-espresso); font-family: var(--font-display); font-size: 15px; font-weight: var(--fw-display); display: grid; place-items: center; }
+.step p { font-size: var(--fs-sm); color: var(--color-text-60); padding: 0 var(--space-4); }
+.review { padding: var(--space-8); max-width: 420px; }
+.stars { display: flex; gap: 2px; color: var(--color-gold); margin-bottom: var(--space-4); }
+.stars svg { width: 18px; height: 18px; }
+.review blockquote { font-family: var(--font-display); font-size: 22px; font-weight: var(--fw-display); color: var(--color-text-80); line-height: 1.4; margin-bottom: var(--space-6); }
+.person { display: flex; align-items: center; gap: var(--space-4); }
+.person img { width: 48px; height: 48px; border-radius: var(--radius-full); object-fit: cover; border: 2px solid var(--color-gold-light); }
+.person b { display: block; font-size: var(--fs-sm); font-weight: var(--fw-medium); }
+.banner { position: relative; border-radius: var(--radius-3xl); overflow: hidden; height: 420px; display: grid; place-items: center; background: var(--color-espresso); text-align: center; }
+.banner img { position: absolute; inset: -10% 0; width: 100%; height: 120%; object-fit: cover; opacity: .5; will-change: transform; }
+.banner > div { position: relative; padding: var(--space-6); max-width: 600px; color: #fff; }
+.banner h3 { font-family: var(--font-display); font-size: var(--fs-6xl); font-weight: var(--fw-display); letter-spacing: var(--tracking-display); line-height: 1; margin: var(--space-4) 0; }
+.banner p { color: rgba(255,255,255,.82); font-weight: var(--fw-light); font-size: var(--fs-lg); margin-bottom: var(--space-8); }
+.span-2 { grid-column: 1 / -1; }
+
+/* Regras */
+.rules { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+.rules ul { list-style: none; display: grid; gap: var(--space-3); font-size: var(--fs-sm); color: var(--color-text-70); }
+.rules li { display: flex; gap: var(--space-3); }
+.rules li::before { content: '✦'; color: var(--color-gold); }
+.rules .dont li::before { content: '✕'; color: var(--color-accent); }
+@media (max-width: 700px) { .rules { grid-template-columns: 1fr; } }
+
+footer { background: var(--color-espresso); color: var(--color-bg); padding: var(--space-16) 0 var(--space-8); }
+footer .logo-text b { color: var(--color-bg); }
+footer .bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); padding-top: var(--space-8); margin-top: var(--space-12); border-top: 1px solid rgba(232,207,154,.18); font-size: var(--fs-xs); color: rgba(255,249,242,.5); }
+footer a:not(.btn) { color: var(--color-gold-light); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .wi { transform: none; } .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- Fundo em movimento -->
+<div class="bg-motion" aria-hidden="true">
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div><div class="orb orb-4"></div>
+  <canvas id="sparkles"></canvas>
+</div>
+
+<!-- Ícones -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-stars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4l1.6 4.4L16 10l-4.4 1.6L10 16l-1.6-4.4L4 10l4.4-1.6zM18 14l.8 2.2L21 17l-2.2.8L18 20l-.8-2.2L15 17l2.2-.8z"/></symbol>
+    <symbol id="i-cake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M5 20v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 15c1.5 1.2 3 1.2 4.5 0s3-1.2 4.5 0 3 1.2 5 0M12 11V7M12 4.5c.6.6.6 1.5 0 2-.6-.5-.6-1.4 0-2z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+    <symbol id="i-star-fill" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+    <symbol id="i-party" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-11 7 7zM14 4v2M19 9h2M17.5 5.5L16 7M13 9c1-1 2-1.5 3-1"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h3M9 4V3h6v1"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-3-5-3-5-1s5 1 5 1 5 1 5-1-3-2-5 1z"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="16.8" cy="7.2" r=".6" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<header class="header" id="header">
+  <div class="container">
+    <a href="#top" class="logo"><span class="seal">L</span><span class="logo-text"><b>Leninha</b><span>doces gourmet</span></span></a>
+    <nav class="nav">
+      <a href="#cores">Cores</a><a href="#tipografia">Tipografia</a><a href="#movimento">Movimento</a>
+      <a href="#espacamento">Espaçamento</a><a href="#sombras">Sombras</a><a href="#componentes">Componentes</a><a href="#tokens">Tokens</a>
+    </nav>
+    <a href="#quickstart" class="btn btn-sm btn-primary">Começar</a>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div id="heroCopy">
+      <span class="eyebrow">Doceria &amp; Confeitaria · Imbituba SC</span>
+      <h1 class="display lightable" id="heroTitle">
+        <span class="w"><span class="wi" style="--i:0">Doces</span></span>
+        <span class="w"><span class="wi" style="--i:1">que</span></span><br>
+        <span class="w"><span class="wi gold-text" style="--i:2">adoçam</span></span>
+        <span class="w"><span class="wi gold-text" style="--i:3">vidas.</span></span>
+      </h1>
+      <p class="lead reveal">O design system da Leninha Doces Gourmet: confeitaria moderna e elegante em tons de cacau, creme, rosé e dourado, para bolos, doces e tortas de eventos, pronta entrega e encomenda.</p>
+      <div class="hero-actions reveal">
+        <a href="#componentes" class="btn btn-lg btn-primary">Ver Componentes</a>
+        <a href="#tokens" class="btn btn-lg btn-outline">Tokens</a>
+      </div>
+      <div class="hero-meta reveal">
+        <div><b>+11</b><span>anos adoçando vidas</span></div>
+        <div><b>3</b><span>bolos · doces · tortas</span></div>
+        <div><b>v2.0</b><span>design system</span></div>
+      </div>
+    </div>
+    <div class="hero-art" id="heroArt">
+      <div class="hero-frame"></div>
+      <div class="hero-img"><img id="heroImg" src="imagens/doce-bolo-branco.jpg" alt="Bolo com chantilly e frutas vermelhas"></div>
+      <div class="float-card animate-float" style="top:22%;left:-36px"><div class="icon-circle ic-gold"><svg><use href="#i-cake"/></svg></div><div><b>Feito à mão</b><i>com carinho, todo dia</i></div></div>
+      <div class="float-card animate-float-delayed" style="bottom:12%;right:-28px"><div class="icon-circle ic-rose"><svg><use href="#i-party"/></svg></div><div><b>Eventos</b><i>encomendas sob medida</i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 CORES -->
+<section class="section alt" id="cores">
+  <div class="container">
+    <div class="sec-head"><div><span class="eyebrow reveal">01 · Paleta</span><h2 class="h2">Cacau, creme &amp; dourado</h2><p class="sub">A base cacau, creme e rosé foi extraída da página de referência. O rosé do selo e o dourado vêm da identidade Leninha. O texto secundário usa cacau com opacidade, nunca cinza.</p></div>
+      <span class="label"><svg><use href="#i-info"/></svg>Clique em uma cor para copiar o HEX</span></div>
+
+    <div class="swatches" id="swatches"></div>
+
+    <div style="margin-top:48px" class="reveal">
+      <div class="panel-title">Degradê do CTA · marrom → dourado</div>
+      <div class="gradient-bar" style="background:var(--gradient-cta);background-size:200% 100%"><span>#3B271E</span><span>#5C3D2E</span><span>#9C7438</span><span style="color:#3B271E">#D9B877</span></div>
+      <p class="caption" style="margin-top:12px">Usado com background-size 220%: em repouso aparece do marrom ao dourado e, no hover, o degradê desliza e o dourado atravessa o botão.</p>
+    </div>
+
+    <div class="grid-3" style="margin-top:40px">
+      <div class="card panel reveal"><div class="panel-title">Dourado</div>
+        <div class="ramp" style="grid-template-columns:repeat(3,1fr)">
+          <div style="background:#9C7438;color:#fff">deep</div><div style="background:#C9A063;color:#fff">gold</div><div style="background:#E8CF9A">light</div>
+        </div></div>
+      <div class="card panel reveal"><div class="panel-title">Texto · cacau com opacidade</div>
+        <div class="ramp">
+          <div style="background:#5C3D2E;color:#fff">100</div><div style="background:rgba(92,61,46,.8);color:#fff">80</div><div style="background:rgba(92,61,46,.7);color:#fff">70</div><div style="background:rgba(92,61,46,.6);color:#fff">60</div><div style="background:rgba(92,61,46,.4);color:#fff">40</div>
+        </div></div>
+      <div class="card panel reveal"><div class="panel-title">Texto dourado</div>
+        <div style="font-family:var(--font-display);font-size:44px;font-weight:400;line-height:1" class="gold-text">adoçam vidas</div>
+        <p class="caption" style="margin-top:8px">gradient-gold-text + background-clip: text · só em títulos grandes</p></div>
+    </div>
+
+    <div class="code"><div class="code-bar"><span>colors.css</span><button class="copy">COPY</button></div><pre><span class="c">/* COLORS */</span>
+--color-bg: #FFF9F2;          --color-surface: #FFFFFF;
+--color-espresso: #3B271E;    --color-primary: #5C3D2E;
+--color-accent: #E8A598;      --color-accent-soft: #FDF2F0;
+--color-blush: #E9CDC7;       --color-sand: #F4E8D8;
+--color-gold-deep: #9C7438;   --color-gold: #C9A063;   --color-gold-light: #E8CF9A;
+--color-whatsapp: #25D366;
+<span class="c">/* GRADIENTS */</span>
+--gradient-cta: linear-gradient(110deg, #3B271E 0%, #5C3D2E 18%, #9C7438 38%, #D9B877 50%, #9C7438 62%, #5C3D2E 82%, #3B271E 100%);
+--gradient-gold: linear-gradient(110deg, #9C7438 0%, #E8CF9A 50%, #9C7438 100%);</pre></div>
+  </div>
+</section>
+
+<!-- 02 TIPOGRAFIA -->
+<section class="section" id="tipografia">
+  <div class="container">
+    <div class="sec-head"><div><span class="eyebrow reveal">02 · Tipografia</span><h2 class="h2">Serifa elegante, texto limpo</h2><p class="sub">A fonte principal é a Klaristha Regular, uma serifa ornamental usada nos títulos, no logo e nos destaques. O texto corrido fica em Inter, para garantir a leitura. A Cormorant Garamond entra só se a Klaristha não carregar.</p></div></div>
+    <div class="pair">
+      <div class="card reveal"><div class="big" style="font-family:var(--font-display);font-weight:400">Aa</div><b class="h3">Klaristha Regular</b><p class="caption">Fonte principal · 400 · títulos, logo, números de destaque, citações · use a partir de 22px</p></div>
+      <div class="card reveal"><div class="big" style="font-weight:500;letter-spacing:-.04em">Aa</div><b class="h3">Inter</b><p class="caption">Texto · 300 · 400 · 500 · 600 · parágrafos, botões, rótulos</p></div>
+    </div>
+    <div class="card panel reveal">
+      <div class="type-row"><div class="type-meta"><b>Display / H1</b><span class="mono caption">Klaristha 92px · 400 · 1.0 · -0.02em</span></div><div style="font-family:var(--font-display);font-size:92px;font-weight:400;letter-spacing:-0.02em;line-height:1;color:var(--color-espresso)">Doces que <span class="gold-text">adoçam</span></div></div>
+      <div class="type-row"><div class="type-meta"><b>H2 Seção</b><span class="mono caption">Klaristha 60px · 400</span></div><div style="font-family:var(--font-display);font-size:60px;font-weight:400;letter-spacing:-0.02em;line-height:1.02;color:var(--color-espresso)">Bolos para celebrar</div></div>
+      <div class="type-row"><div class="type-meta"><b>Título de card</b><span class="mono caption">Klaristha 28px · 400</span></div><div style="font-family:var(--font-display);font-size:28px;font-weight:400;color:var(--color-espresso)">Torta de frutas vermelhas</div></div>
+      <div class="type-row"><div class="type-meta"><b>Citação</b><span class="mono caption">Klaristha 22px · 400</span></div><div style="font-family:var(--font-display);font-size:22px;font-weight:400;color:var(--color-text-80)">"Cada fatia guarda um pedacinho de carinho."</div></div>
+      <div class="type-row"><div class="type-meta"><b>Eyebrow</b><span class="mono caption">Inter 10px · 600 · +0.3em · dourado</span></div><div><span class="eyebrow in">Doceria &amp; Confeitaria</span></div></div>
+      <div class="type-row"><div class="type-meta"><b>Lead</b><span class="mono caption">Inter 18px · 400 · 1.625 · text-70</span></div><div class="lead" style="margin:0">Bolos, doces e tortas para eventos, pronta entrega e encomenda.</div></div>
+      <div class="type-row"><div class="type-meta"><b>Body</b><span class="mono caption">Inter 16px · 400 · text-60</span></div><div style="color:var(--color-text-60)">Escolha seu sabor favorito e encomende pelo WhatsApp.</div></div>
+      <div class="type-row"><div class="type-meta"><b>Small</b><span class="mono caption">Inter 14px · 400 · text-60</span></div><div style="font-size:14px;color:var(--color-text-60)">Massa fofinha, recheio cremoso e acabamento delicado.</div></div>
+    </div>
+    <div class="code"><div class="code-bar"><span>typography.css</span><button class="copy">COPY</button></div><pre><span class="c">/* TYPOGRAPHY */</span>
+@font-face {
+  font-family: 'Klaristha';
+  src: local('Klaristha Regular'), local('Klaristha-Regular'),
+       url('fonts/Klaristha-Regular.woff2') format('woff2');  <span class="c">/* exige licença de webfont */</span>
+  font-weight: 400; font-display: swap;
+}
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&amp;family=Inter:wght@300;400;500;600&amp;display=swap');
+--font-display: 'Klaristha', 'Cormorant Garamond', Georgia, serif;
+--fw-display: 400;  <span class="c">/* só Regular: nada de 600/700 nem itálico */</span>
+--font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+--fs-xs: 12px; --fs-sm: 14px; --fs-base: 16px; --fs-lg: 18px;
+--fs-3xl: 30px; --fs-5xl: 48px; --fs-6xl: 60px; --fs-8xl: 92px;
+--tracking-display: -0.02em;  --tracking-eyebrow: 0.3em;
+--leading-display: 1;         --leading-relaxed: 1.625;</pre></div>
+  </div>
+</section>
+
+<!-- 03 MOVIMENTO -->
+<section class="section alt" id="movimento">
+  <div class="container">
+    <div class="sec-head"><div><span class="eyebrow reveal">03 · Movimento</span><h2 class="h2">Luz, brilho &amp; leveza</h2><p class="sub">Quatro efeitos de assinatura: a luz que atravessa o botão ao tocar, o fundo com manchas e pó dourado, os títulos que surgem palavra por palavra ao rolar, e a luz dourada que segue o dedo em títulos e botões.</p></div></div>
+    <div class="motion-grid">
+      <div class="card panel reveal">
+        <div class="motion-demo"><a href="#" class="btn btn-lg btn-primary" onclick="return false">Toque aqui</a></div>
+        <b class="h3">Luz no botão</b>
+        <p class="caption">Degradê marrom→dourado que desliza no hover. Ao tocar, um feixe de luz atravessa o botão (900ms) e um brilho dourado nasce no ponto do toque (700ms). Funciona com mouse e no celular.</p>
+      </div>
+      <div class="card panel reveal">
+        <div class="motion-demo"><div class="orb orb-1" style="width:180px;height:180px;top:-40px;right:-20px"></div><div class="orb orb-2" style="width:160px;height:160px;bottom:-60px;left:-30px"></div><div class="orb orb-3" style="width:120px;height:120px;top:30%;left:35%"></div></div>
+        <b class="h3">Fundo vivo</b>
+        <p class="caption">Quatro manchas desfocadas (rosé, champanhe, areia e rosé claro) flutuam em ciclos de 30 a 48s, com partículas douradas subindo devagar, como açúcar de confeiteiro.</p>
+      </div>
+      <div class="card panel reveal">
+        <div class="motion-demo"><div class="replay h2-demo lightable" id="titleDemo"><span class="w"><span class="wi" style="--i:0">Bolos</span></span> <span class="w"><span class="wi" style="--i:1">para</span></span><br><span class="w"><span class="wi" style="--i:2">celebrar</span></span></div></div>
+        <b class="h3">Título ao rolar <button class="btn btn-sm btn-outline" id="replay" style="margin-left:8px;padding:6px 14px;font-size:12px">Repetir</button></b>
+        <p class="caption">Cada palavra sobe de trás de uma máscara, com 70ms entre elas, e depois um brilho dourado passa pelo texto. No hero, o título também se afasta em parallax enquanto a página rola.</p>
+      </div>
+      <div class="card panel reveal">
+        <div class="motion-demo" style="flex-direction:column;gap:14px;display:flex;justify-content:center;align-items:center">
+          <div class="replay lightable in" style="font-size:46px"><span class="w"><span class="wi">Passe</span></span> <span class="w"><span class="wi gold-text">o</span></span> <span class="w"><span class="wi gold-text">dedo</span></span></div>
+          <a href="#" class="btn btn-md btn-outline">Deslize aqui</a>
+        </div>
+        <b class="h3">Luz ao deslizar o dedo</b>
+        <p class="caption">Quando o dedo ou o mouse passa por um título, uma luz dourada acompanha o movimento pelas letras. Nos botões, um brilho segue o dedo por dentro. Um rastro de pó dourado fica pelo caminho e some em 0,8s.</p>
+      </div>
+    </div>
+    <div class="code"><div class="code-bar"><span>motion.css</span><button class="copy">COPY</button></div><pre><span class="c">/* BOTÃO — degradê + luz ao tocar */</span>
+.btn-primary { position: relative; isolation: isolate; overflow: hidden; color: #fff;
+  background: var(--gradient-cta); background-size: 220% 100%; background-position: 0% 50%;
+  transition: background-position 600ms cubic-bezier(.2,.8,.2,1), transform 300ms, box-shadow 300ms; }
+.btn-primary:hover { background-position: 100% 50%; box-shadow: var(--shadow-glow-gold); transform: translateY(-2px); }
+.btn-primary::before { content: ''; position: absolute; z-index: -1; top: 0; left: -80%; width: 55%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255,244,214,.75), transparent); transform: skewX(-22deg); }
+.btn-primary:hover::before, .btn-primary.shine-run::before { animation: shine 900ms cubic-bezier(.2,.8,.2,1); }
+@keyframes shine { from { left: -80%; } to { left: 130%; } }
+.ripple { position: absolute; z-index: -1; border-radius: 50%; transform: translate(-50%,-50%) scale(0);
+  background: radial-gradient(circle, rgba(255,238,196,.85), rgba(232,207,154,.35) 40%, transparent 70%);
+  animation: ripple 700ms cubic-bezier(.2,.8,.2,1) forwards; }
+@keyframes ripple { to { transform: translate(-50%,-50%) scale(1); opacity: 0; } }
+
+<span class="c">/* TÍTULO — palavra por palavra + brilho dourado */</span>
+.w  { display: inline-block; overflow: hidden; vertical-align: bottom; }
+.wi { display: inline-block; transform: translateY(115%) rotate(4deg);
+      transition: transform 900ms cubic-bezier(.2,.8,.2,1) calc(var(--i) * 70ms); }
+.in .wi { transform: none; }
+.h2 .wi { background: linear-gradient(100deg, #5C3D2E 0 40%, #C9A063 47%, #E8CF9A 50%, #C9A063 53%, #5C3D2E 60% 100%);
+  background-size: 300% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.h2.in .wi { animation: text-shimmer 1.6s ease both; animation-delay: calc(var(--i) * 70ms + 500ms); }
+@keyframes text-shimmer { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+
+<span class="c">/* FUNDO — manchas flutuantes */</span>
+.orb { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; }
+.orb-1 { background: #E9CDC7; animation: drift-1 34s ease-in-out infinite alternate; }
+@keyframes drift-1 { 50% { transform: translate(-180px,140px) scale(1.15); } 100% { transform: translate(-60px,320px) scale(.95); } }</pre></div>
+    <div class="code"><div class="code-bar"><span>motion.js</span><button class="copy">COPY</button></div><pre><span class="c">// Luz ao tocar: brilho no ponto do toque + reinicia o feixe</span>
+document.addEventListener('pointerdown', e => {
+  const btn = e.target.closest('.btn'); if (!btn) return;
+  const r = btn.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2;
+  const s = document.createElement('span'); s.className = 'ripple';
+  s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left}px;top:${e.clientY - r.top}px`;
+  btn.appendChild(s); s.addEventListener('animationend', () => s.remove());
+  btn.classList.remove('shine-run'); void btn.offsetWidth; btn.classList.add('shine-run');
+  clearTimeout(btn._shine); btn._shine = setTimeout(() => btn.classList.remove('shine-run'), 950);
+});
+
+<span class="c">// Títulos: separa em palavras e revela ao entrar na tela</span>
+document.querySelectorAll('.h2').forEach(h => {
+  h.innerHTML = h.textContent.trim().split(/\s+/)
+    .map((w, i) => `&lt;span class="w"&gt;&lt;span class="wi" style="--i:${i}"&gt;${w}&lt;/span&gt;&lt;/span&gt;`).join(' ');
+});
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { threshold: .3 });
+document.querySelectorAll('.h2, .reveal').forEach(el => io.observe(el));</pre></div>
+    <div class="code"><div class="code-bar"><span>touch-light.css + .js — luz ao deslizar o dedo</span><button class="copy">COPY</button></div><pre><span class="c">/* Títulos: cada palavra (.wi) recebe 2 camadas recortadas no texto: a luz + a cor base */</span>
+@property --lr { syntax: '&lt;length&gt;'; inherits: true; initial-value: 0px; }
+.lightable .wi {
+  --lx: -999px; --ly: -999px;
+  background-image:
+    radial-gradient(circle var(--lr) at var(--lx) var(--ly), #FFF8E6, #F3DDA8 25%, rgba(232,207,154,.55) 55%, transparent),
+    linear-gradient(var(--tone, #3B271E), var(--tone, #3B271E));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  transition: --lr 400ms cubic-bezier(.2,.8,.2,1);
+}
+.lightable.lit { --lr: 120px; }
+
+<span class="c">/* Botões: brilho que segue o dedo por dentro */</span>
+.btn-glow { position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 300ms;
+  background: radial-gradient(circle 80px at var(--mx) var(--my), rgba(255,244,214,.7), rgba(232,207,154,.3) 45%, transparent 75%); }
+.btn.lit .btn-glow { opacity: 1; }
+
+<span class="c">/* Rastro de pó dourado */</span>
+.spark { position: fixed; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, #FFF8E6, #E8CF9A 45%, transparent 72%);
+  animation: spark 800ms cubic-bezier(.2,.8,.2,1) forwards; }
+@keyframes spark { to { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; } }
+
+<span class="c">// JS: funciona com mouse e com o dedo (inclusive enquanto a página rola)</span>
+function lightAt(x, y) {
+  const t = document.elementFromPoint(x, y)?.closest('.btn, .lightable');
+  document.querySelectorAll('.lit').forEach(o => o !== t &amp;&amp; o.classList.remove('lit'));
+  if (!t) return;
+  if (t.matches('.btn')) { const r = t.getBoundingClientRect();
+    t.style.setProperty('--mx', x - r.left + 'px'); t.style.setProperty('--my', y - r.top + 'px'); }
+  else t.querySelectorAll('.wi').forEach(w =&gt; { const r = w.getBoundingClientRect();
+    w.style.setProperty('--lx', x - r.left + 'px'); w.style.setProperty('--ly', y - r.top + 'px'); });
+  t.classList.add('lit'); spark(x, y);
+}
+document.addEventListener('pointermove', e =&gt; e.pointerType !== 'touch' &amp;&amp; lightAt(e.clientX, e.clientY));
+document.addEventListener('touchmove', e =&gt; lightAt(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+document.addEventListener('touchend', () =&gt; setTimeout(() =&gt;
+  document.querySelectorAll('.lit').forEach(o =&gt; o.classList.remove('lit')), 450));</pre></div>
+  </div>
+</section>
+
+<!-- 04 ESPAÇAMENTO + RAIOS -->
+<section class="section" id="espacamento">
+  <div class="container">
+    <div class="sec-head"><div><span class="eyebrow reveal">04 · Espaço &amp; forma</span><h2 class="h2">Respiro generoso</h2><p class="sub">Escala com base de 4px. As seções têm 112px de espaço vertical e o conteúdo vai até 1280px. Os cantos são bem arredondados, e o arco da imagem do hero lembra a vitrine de uma doceria.</p></div></div>
+    <div class="card panel reveal" id="spacing"></div>
+    <div class="grid-3" style="margin-top:32px">
+      <div class="card panel reveal"><div class="radius-box" style="border-radius:16px"></div><b class="h3">radius-lg · 16px</b><p class="caption">Features, cards flutuantes</p></div>
+      <div class="card panel reveal"><div class="radius-box" style="border-radius:24px"></div><b class="h3">radius-xl · 24px</b><p class="caption">Imagem do produto</p></div>
+      <div class="card panel reveal"><div class="radius-box" style="border-radius:32px"></div><b class="h3">radius-2xl · 32px</b><p class="caption">Cards de produto e depoimento</p></div>
+      <div class="card panel reveal"><div class="radius-box" style="border-radius:120px 120px 24px 24px"></div><b class="h3">Arco · 240px 240px 32px 32px</b><p class="caption">Imagem do hero, como uma vitrine</p></div>
+      <div class="card panel reveal"><div class="radius-box" style="border-radius:9999px"></div><b class="h3">radius-full</b><p class="caption">Botões, pílulas, avatares</p></div>
+    </div>
+    <div class="code"><div class="code-bar"><span>spacing.css</span><button class="copy">COPY</button></div><pre><span class="c">/* SPACING — base 4px */</span>
+--space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px; --space-6: 24px;
+--space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px; --space-24: 96px;
+<span class="c">/* RADIUS */</span>
+--radius-lg: 16px; --radius-xl: 24px; --radius-2xl: 32px; --radius-3xl: 40px; --radius-full: 9999px;
+<span class="c">/* LAYOUT */</span>
+--container: 1280px; --header-height: 84px; --gutter: 24px; --section-y: 112px;</pre></div>
+  </div>
+</section>
+
+<!-- 05 SOMBRAS -->
+<section class="section alt" id="sombras">
+  <div class="container">
+    <div class="sec-head"><div><span class="eyebrow reveal">05 · Profundidade</span><h2 class="h2">Sombras suaves</h2><p class="sub">Os cards usam a sombra "premium", bem difusa e puxada para o cacau. Os botões em degradê ganham um brilho dourado no hover.</p></div></div>
+    <div class="grid-3">
+      <div class="reveal"><div class="shadow-box" style="box-shadow:var(--shadow-premium)">premium</div><p class="caption mono">0 8px 30px cacau/4%</p></div>
+      <div class="reveal"><div class="shadow-box" style="box-shadow:var(--shadow-premium-hover)">premium-hover</div><p class="caption mono">0 12px 40px cacau/8%</p></div>
+      <div class="reveal"><div class="shadow-box" style="box-shadow:var(--shadow-cta)">cta</div><p class="caption mono">0 10px 24px -10px espresso/55%</p></div>
+      <div class="reveal"><div class="shadow-box" style="box-shadow:var(--shadow-glow-gold)">glow-gold</div><p class="caption mono">0 14px 34px -10px dourado/60%</p></div>
+      <div class="reveal"><div class="shadow-box" style="box-shadow:var(--shadow-xl)">xl</div><p class="caption mono">cards flutuantes</p></div>
+      <div class="reveal"><div class="shadow-box" style="box-shadow:var(--shadow-hero)">hero</div><p class="caption mono">0 25px 50px -12px cacau/18%</p></div>
+    </div>
+    <div class="code"><div class="code-bar"><span>shadows.css</span><button class="copy">COPY</button></div><pre><span class="c">/* SHADOWS */</span>
+--shadow-premium: 0 8px 30px rgba(92,61,46,.04);
+--shadow-premium-hover: 0 12px 40px rgba(92,61,46,.08);
+--shadow-cta: 0 10px 24px -10px rgba(59,39,30,.55);
+--shadow-glow-gold: 0 14px 34px -10px rgba(156,116,56,.6), 0 0 0 1px rgba(232,207,154,.25);
+--shadow-xl: 0 20px 25px -5px rgba(0,0,0,.1), 0 8px 10px -6px rgba(0,0,0,.1);
+--shadow-hero: 0 25px 50px -12px rgba(92,61,46,.18);</pre></div>
+  </div>
+</section>
+
+<!-- 06 COMPONENTES -->
+<section class="section" id="componentes">
+  <div class="container">
+    <div class="sec-head"><div><span class="eyebrow reveal">06 · Componentes</span><h2 class="h2">Peças da vitrine</h2><p class="sub">Componentes prontos para o site da confeitaria. Toque ou passe o mouse nos botões para ver a luz.</p></div>
+      <span class="label"><svg><use href="#i-info"/></svg>Fotos de exemplo do Unsplash: troque pelas fotos da Leninha</span></div>
+
+    <div class="comp-grid">
+      <div class="card panel span-2 reveal"><div class="panel-title">Botões</div>
+        <div class="stage">
+          <a href="#" class="btn btn-lg btn-primary">Encomendar</a>
+          <a href="#" class="btn btn-lg btn-outline">Ver Cardápio</a>
+          <a href="#" class="btn btn-sm btn-primary">Começar</a>
+          <a href="#" class="btn btn-md btn-soft"><svg><use href="#i-wa"/></svg>Pedir pelo WhatsApp</a>
+          <a href="#" class="btn btn-md btn-whatsapp"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+          <button class="btn btn-icon" aria-label="Anterior"><svg><use href="#i-left"/></svg></button>
+          <button class="btn btn-icon" aria-label="Próximo"><svg><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+
+      <div class="card panel reveal"><div class="panel-title">Pílulas &amp; Tags</div>
+        <div class="stage">
+          <span class="pill"><svg><use href="#i-stars"/></svg>Doceria &amp; Confeitaria</span>
+          <span class="tag tag-gold">Mais pedido</span>
+          <span class="tag tag-espresso">Encomenda</span>
+          <span class="tag tag-blush">Pronta entrega</span>
+          <span class="tag" style="box-shadow:var(--shadow-sm)">Novo</span>
+          <span class="tag tag-green">● Aberto agora</span>
+        </div></div>
+
+      <div class="card panel reveal"><div class="panel-title">Card flutuante</div>
+        <div class="stage">
+          <div class="float-card" style="position:static"><div class="icon-circle ic-gold"><svg><use href="#i-cake"/></svg></div><div><b>Feito à mão</b><i>com carinho, todo dia</i></div></div>
+          <div class="float-card" style="position:static"><div class="icon-circle ic-rose"><svg><use href="#i-party"/></svg></div><div><b>Eventos</b><i>encomendas sob medida</i></div></div>
+        </div></div>
+
+      <div class="card panel span-2 reveal"><div class="panel-title">Cards de produto</div>
+        <div class="products">
+          <div class="card product" style="box-shadow:var(--shadow-premium)">
+            <div class="media"><img src="imagens/doce-mesa.jpg" alt="Bolo de festa com frutas vermelhas"><span class="tag tag-espresso">Encomenda</span></div>
+            <div class="body"><div class="row"><h4>Bolos para Eventos</h4><span class="price">Sob consulta</span></div>
+              <p>Aniversários, casamentos e celebrações, com sabor e decoração sob medida.</p>
+              <a href="#" class="btn btn-md btn-primary">Encomendar</a></div>
+          </div>
+          <div class="card product" style="box-shadow:var(--shadow-premium)">
+            <div class="media"><img src="imagens/doce-bolo-frutas.jpg" alt="Torta decorada com frutas"><span class="tag tag-gold">Mais pedido</span></div>
+            <div class="body"><div class="row"><h4>Tortas Gourmet</h4><span class="price">Sob consulta</span></div>
+              <p>Recheios cremosos e acabamento delicado, para a mesa de sobremesa.</p>
+              <a href="#" class="btn btn-md btn-soft"><svg><use href="#i-wa"/></svg>Pedir pelo WhatsApp</a></div>
+          </div>
+          <div class="card product" style="box-shadow:var(--shadow-premium)">
+            <div class="media"><img src="imagens/doce-cupcakes.jpg" alt="Mini bolos com mirtilos"><span class="tag tag-blush">Pronta entrega</span></div>
+            <div class="body"><div class="row"><h4>Doces Finos</h4><span class="price">Sob consulta</span></div>
+              <p>Docinhos e mini bolos na vitrine, prontos para levar.</p>
+              <a href="#" class="btn btn-md btn-outline">Ver Vitrine</a></div>
+          </div>
+        </div></div>
+
+      <div class="card panel reveal"><div class="panel-title">Card de depoimento <span class="caption">texto de exemplo</span></div>
+        <div class="stage" style="padding:24px">
+          <div class="card review" style="box-shadow:var(--shadow-premium)">
+            <div class="stars"><svg><use href="#i-star-fill"/></svg><svg><use href="#i-star-fill"/></svg><svg><use href="#i-star-fill"/></svg><svg><use href="#i-star-fill"/></svg><svg><use href="#i-star-fill"/></svg></div>
+            <blockquote>"Espaço para um depoimento real de cliente, em itálico serifado."</blockquote>
+            <div class="person"><img src="imagens/avatar-1.jpg" alt=""><div><b>Nome da cliente</b><span class="caption">Imbituba · SC</span></div></div>
+          </div>
+        </div></div>
+
+      <div class="card panel reveal"><div class="panel-title">Features</div>
+        <div class="stage" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start">
+          <div class="feature"><div class="icon-circle ic-gold"><svg><use href="#i-heart"/></svg></div><h3 class="h3">Feito à mão</h3><p>Receitas com carinho.</p></div>
+          <div class="feature"><div class="icon-circle ic-rose"><svg><use href="#i-party"/></svg></div><h3 class="h3">Eventos</h3><p>Encomendas sob medida.</p></div>
+          <div class="feature"><div class="icon-circle ic-sand"><svg><use href="#i-clock"/></svg></div><h3 class="h3">Pronta entrega</h3><p>Direto da vitrine.</p></div>
+          <div class="feature"><div class="icon-circle ic-rose"><svg><use href="#i-stars"/></svg></div><h3 class="h3">+11 anos</h3><p>Adoçando vidas.</p></div>
+        </div></div>
+
+      <div class="card panel span-2 reveal"><div class="panel-title">Como encomendar · passos</div>
+        <div class="stage" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;align-items:start">
+          <div class="step"><div class="box"><span class="n">1</span><svg><use href="#i-list"/></svg></div><h3 class="h3">Escolha</h3><p>Veja o cardápio e os sabores.</p></div>
+          <div class="step"><div class="box"><span class="n">2</span><svg><use href="#i-wa"/></svg></div><h3 class="h3">Encomende</h3><p>Combine os detalhes pelo WhatsApp.</p></div>
+          <div class="step"><div class="box"><span class="n">3</span><svg><use href="#i-gift"/></svg></div><h3 class="h3">Celebre</h3><p>Seu doce pronto para o grande momento.</p></div>
+        </div></div>
+
+      <div class="card panel span-2 reveal"><div class="panel-title">Banner com parallax</div>
+        <div class="banner" id="banner"><img id="bannerImg" src="imagens/doce-vitrine.jpg" alt="Vitrine de doces"><div>
+          <span class="eyebrow in" style="color:var(--color-gold-light)">Vitrine de pronta entrega</span>
+          <h3 class="lightable in" style="--tone:#fff"><span class="w"><span class="wi">Feito</span></span> <span class="w"><span class="wi">com</span></span> <span class="w"><span class="wi">carinho</span></span> <span class="w"><span class="wi gold-text">há</span></span> <span class="w"><span class="wi gold-text">11</span></span> <span class="w"><span class="wi gold-text">anos</span></span></h3>
+          <p>Bolos, doces e tortas em Imbituba, para os seus melhores momentos.</p>
+          <a href="#" class="btn btn-lg btn-primary">Encomendar Agora</a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 TOKENS -->
+<section class="section alt" id="tokens">
+  <div class="container">
+    <div class="sec-head"><div><span class="eyebrow reveal">07 · Tokens</span><h2 class="h2">Todos os tokens</h2><p class="sub">Cole no início do seu CSS. Os tokens estão organizados por categoria.</p></div></div>
+    <div class="code" style="margin-top:0"><div class="code-bar"><span>leninha-tokens.css</span><button class="copy">COPY</button></div><pre id="all-tokens"></pre></div>
+  </div>
+</section>
+
+<!-- 08 QUICK START -->
+<section class="section" id="quickstart">
+  <div class="container">
+    <div class="sec-head"><div><span class="eyebrow reveal">08 · Quick Start</span><h2 class="h2">Comece a confeitar</h2><p class="sub">Configuração do Tailwind via CDN com as cores, fontes e degradês da Leninha. Também funciona só com os tokens CSS acima e o motion.css/js.</p></div></div>
+    <div class="rules">
+      <div class="card panel reveal"><div class="panel-title">Faça</div><ul>
+        <li>Fundo creme com o fundo animado bem sutil por trás</li>
+        <li>Títulos, logo e destaques em Klaristha Regular; texto em Inter</li>
+        <li>Dourado em títulos grandes, detalhes, bordas e no degradê do CTA</li>
+        <li>Um botão em degradê por bloco, como ação principal</li>
+        <li>Verde apenas no botão de WhatsApp</li>
+        <li>Respeitar prefers-reduced-motion (já incluído)</li>
+      </ul></div>
+      <div class="card panel dont reveal"><div class="panel-title">Evite</div><ul>
+        <li>Texto pequeno em dourado, porque o contraste é baixo sobre o creme</li>
+        <li>Preto puro ou cinza frio no texto</li>
+        <li>Vários degradês competindo na mesma tela</li>
+        <li>Animações rápidas ou piscantes, porque o ritmo é calmo e elegante</li>
+        <li>Cantos retos em cards e imagens</li>
+      </ul></div>
+    </div>
+    <div class="code"><div class="code-bar"><span>index.html</span><button class="copy">COPY</button></div><pre>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;
+&lt;script&gt;
+tailwind.config = {
+  theme: { extend: {
+    colors: {
+      cream: '#FFF9F2', espresso: '#3B271E', cocoa: { DEFAULT: '#5C3D2E', dark: '#4A3024' },
+      rose: { DEFAULT: '#E8A598', soft: '#FDF2F0' }, blush: '#E9CDC7', sand: '#F4E8D8',
+      gold: { deep: '#9C7438', DEFAULT: '#C9A063', light: '#E8CF9A' }, whatsapp: '#25D366'
+    },
+    fontFamily: { display: ['Klaristha', '"Cormorant Garamond"', 'Georgia', 'serif'], sans: ['Inter', 'sans-serif'] },
+    backgroundImage: {
+      cta: 'linear-gradient(110deg,#3B271E 0%,#5C3D2E 18%,#9C7438 38%,#D9B877 50%,#9C7438 62%,#5C3D2E 82%,#3B271E 100%)',
+      gold: 'linear-gradient(110deg,#9C7438 0%,#E8CF9A 50%,#9C7438 100%)'
+    },
+    boxShadow: { premium: '0 8px 30px rgba(92,61,46,.04)', 'glow-gold': '0 14px 34px -10px rgba(156,116,56,.6)' },
+    borderRadius: { '4xl': '2rem' }
+  } }
+}
+&lt;/script&gt;
+
+&lt;body class="bg-cream text-cocoa font-sans antialiased"&gt;
+  &lt;h1 class="font-display text-8xl font-normal text-espresso leading-none"&gt;
+    Doces que &lt;em class="bg-gold bg-clip-text text-transparent"&gt;adoçam vidas.&lt;/em&gt;
+  &lt;/h1&gt;
+  &lt;a class="btn btn-lg btn-primary"&gt;Encomendar&lt;/a&gt;  &lt;!-- classes do motion.css --&gt;
+&lt;/body&gt;</pre></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px">
+      <div class="logo"><span class="seal">L</span><span class="logo-text"><b>Leninha</b><span>doces gourmet</span></span></div>
+      <div class="hero-actions">
+        <a href="https://www.instagram.com/leninhadocesgourmet/" target="_blank" rel="noopener" class="btn btn-md btn-primary"><svg><use href="#i-insta"/></svg>@leninhadocesgourmet</a>
+        <a href="#top" class="btn btn-md btn-outline" style="background:linear-gradient(#3B271E,#3B271E) padding-box, var(--gradient-gold) border-box;color:var(--color-gold-light)">Voltar ao topo</a>
+      </div>
+    </div>
+    <div class="bottom"><span>© 2026 Leninha Doces Gourmet · Imbituba SC · Design System v2.0</span><span>Base visual extraída de doradelightsofficial.aura.build</span></div>
+  </div>
+</footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Swatches ---------- */
+const colors = [
+  ['Creme · Background','--color-bg','#FFF9F2',0], ['Espresso · Logo','--color-espresso','#3B271E',1],
+  ['Cacau · Primary','--color-primary','#5C3D2E',1], ['Dourado profundo','--color-gold-deep','#9C7438',1],
+  ['Dourado','--color-gold','#C9A063',1], ['Champanhe · Brilho','--color-gold-light','#E8CF9A',0],
+  ['Rosé · Accent','--color-accent','#E8A598',1], ['Rosé do selo','--color-blush','#E9CDC7',0],
+  ['Rosé claro · Soft','--color-accent-soft','#FDF2F0',0], ['Areia · Sand','--color-sand','#F4E8D8',0],
+  ['Branco · Surface','--color-surface','#FFFFFF',0], ['Verde · WhatsApp','--color-whatsapp','#25D366',1],
+];
+const sw = document.getElementById('swatches');
+colors.forEach(([n,t,h,dark]) => sw.insertAdjacentHTML('beforeend',
+  `<div class="card swatch reveal" data-hex="${h}"><div class="chip" style="background:${h};color:${dark?'#fff':'#5C3D2E'}"><span class="mono">${h}</span></div><div class="name">${n}</div><div class="meta mono">${t}</div></div>`));
+sw.addEventListener('click', e => { const c = e.target.closest('[data-hex]'); if (!c) return;
+  copyText(c.dataset.hex).then(() => { const s = c.querySelector('.chip span'), o = s.textContent; s.textContent = 'Copiado!'; setTimeout(() => s.textContent = o, 1200); }); });
+
+/* ---------- Spacing ---------- */
+document.getElementById('spacing').innerHTML = [[1,4],[2,8],[3,12],[4,16],[5,20],[6,24],[8,32],[10,40],[12,48],[16,64],[24,96],[32,128]]
+  .map(([k,v]) => `<div class="space-row"><span class="mono tok">--space-${k}</span><div class="bar" style="width:${v*2.5}px"></div><span class="mono px">${v}px</span></div>`).join('');
+
+/* ---------- Todos os tokens (lidos do :root) ---------- */
+(() => { const m = document.querySelector('style').textContent.match(/:root\s*\{([\s\S]*?)\n\}/);
+  document.getElementById('all-tokens').innerHTML = (':root {' + (m ? m[1] : '') + '\n}').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/(\/\*[\s\S]*?\*\/)/g,'<span class="c">$1</span>'); })();
+
+/* ---------- Copiar ---------- */
+function copyText(t) { if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).catch(() => fallback(t)); return Promise.resolve(fallback(t)); }
+function fallback(t) { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch(e){} a.remove(); }
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', () => copyText(b.closest('.code').querySelector('pre').innerText).then(() => {
+  b.textContent = 'COPIADO ✓'; b.classList.add('done'); setTimeout(() => { b.textContent = 'COPY'; b.classList.remove('done'); }, 1500); })));
+
+/* ---------- Luz ao tocar nos botões ---------- */
+document.addEventListener('pointerdown', e => {
+  const btn = e.target.closest('.btn'); if (!btn || reduce) return;
+  const r = btn.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2;
+  const s = document.createElement('span'); s.className = 'ripple';
+  s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left}px;top:${e.clientY - r.top}px`;
+  btn.appendChild(s); s.addEventListener('animationend', () => s.remove());
+  btn.classList.remove('shine-run'); void btn.offsetWidth; btn.classList.add('shine-run');
+  clearTimeout(btn._shine); btn._shine = setTimeout(() => btn.classList.remove('shine-run'), 950);
+});
+document.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+
+/* ---------- Títulos: palavra por palavra ---------- */
+document.querySelectorAll('.h2').forEach(h => {
+  h.innerHTML = h.innerHTML.trim().split(/\s+/).map((w, i) => `<span class="w"><span class="wi" style="--i:${i}">${w}</span></span>`).join(' ');
+  h.classList.add('lightable');
+});
+
+/* ---------- Luz que segue o dedo (títulos e botões) ---------- */
+document.querySelectorAll('.btn').forEach(b => b.insertAdjacentHTML('afterbegin', '<span class="btn-glow" aria-hidden="true"></span>'));
+const lit = new Set();
+let lastSpark = 0, raf = 0, pending = null, offTimer = 0;
+function unlight(el) { el.classList.remove('lit'); lit.delete(el); }
+function lightAt(x, y) {
+  const el = document.elementFromPoint(x, y);
+  const t = el && el.closest('.btn, .lightable');
+  for (const o of [...lit]) if (o !== t) unlight(o);
+  if (!t) return;
+  if (t.classList.contains('btn')) {
+    const r = t.getBoundingClientRect();
+    t.style.setProperty('--mx', `${x - r.left}px`); t.style.setProperty('--my', `${y - r.top}px`);
+  } else {
+    t.querySelectorAll('.wi').forEach(w => { const r = w.getBoundingClientRect();
+      w.style.setProperty('--lx', `${x - r.left}px`); w.style.setProperty('--ly', `${y - r.top}px`); });
+  }
+  t.classList.add('lit'); lit.add(t);
+  const now = performance.now();
+  if (!reduce && now - lastSpark > 35) { lastSpark = now; spark(x, y); }
+}
+function spark(x, y) {
+  const s = document.createElement('span'), a = Math.random() * Math.PI * 2, d = 14 + Math.random() * 26;
+  s.className = 'spark';
+  s.style.cssText = `left:${x}px;top:${y}px;--s:${4 + Math.random() * 7}px;--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d - 12}px`;
+  document.body.appendChild(s); s.addEventListener('animationend', () => s.remove());
+}
+function queue(x, y) { pending = [x, y]; if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (pending) lightAt(...pending); }); }
+function clearAll(delay) { clearTimeout(offTimer); offTimer = setTimeout(() => [...lit].forEach(unlight), delay); }
+document.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') { clearTimeout(offTimer); queue(e.clientX, e.clientY); } }, { passive: true });
+document.addEventListener('pointerleave', () => clearAll(0));
+document.documentElement.addEventListener('mouseleave', () => clearAll(0));
+['touchstart', 'touchmove'].forEach(ev => document.addEventListener(ev, e => { const t = e.touches[0]; if (t) { clearTimeout(offTimer); queue(t.clientX, t.clientY); } }, { passive: true }));
+['touchend', 'touchcancel'].forEach(ev => document.addEventListener(ev, () => clearAll(450), { passive: true }));
+addEventListener('scroll', () => { if (lit.size && !('ontouchstart' in window)) clearAll(0); }, { passive: true });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .25, rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.h2, .reveal, .eyebrow').forEach(el => io.observe(el));
+requestAnimationFrame(() => setTimeout(() => { document.getElementById('heroTitle').classList.add('in'); document.querySelector('#heroCopy .eyebrow').classList.add('in'); }, 150));
+
+const demo = document.getElementById('titleDemo');
+const demoIo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { demo.classList.add('in'); demoIo.disconnect(); } }), { threshold: .6 });
+demoIo.observe(demo);
+document.getElementById('replay').addEventListener('click', () => { demo.classList.remove('in'); void demo.offsetWidth; setTimeout(() => demo.classList.add('in'), 60); });
+
+/* ---------- Efeitos ligados à rolagem ---------- */
+const heroCopy = document.getElementById('heroCopy'), heroTitle = document.getElementById('heroTitle'), heroImg = document.getElementById('heroImg'), heroArt = document.getElementById('heroArt');
+const golds = heroTitle.querySelectorAll('.gold-text'), bannerImg = document.getElementById('bannerImg'), banner = document.getElementById('banner');
+const progress = document.getElementById('progress'), header = document.getElementById('header');
+let ticking = false;
+function onScroll() {
+  const y = scrollY, vh = innerHeight, max = document.documentElement.scrollHeight - vh;
+  progress.style.setProperty('--p', max > 0 ? y / max : 0);
+  header.classList.toggle('scrolled', y > 10);
+  if (!reduce) {
+    if (y < vh * 1.2) {
+      const k = Math.min(y / vh, 1);
+      heroCopy.style.transform = `translateY(${y * 0.28}px)`;
+      heroCopy.style.opacity = Math.max(0, 1 - k * 1.15);
+      heroTitle.style.letterSpacing = `${-0.02 + k * 0.05}em`;
+      golds.forEach(g => g.style.setProperty('--base-pos', `${(y * 0.25) % 250}% 0`));
+      heroImg.style.transform = `translateY(${-y * 0.12}px) scale(${1 + k * 0.06})`;
+      heroArt.style.transform = `translateY(${y * 0.06}px)`;
+    }
+    const br = banner.getBoundingClientRect();
+    if (br.top < vh && br.bottom > 0) bannerImg.style.transform = `translateY(${(br.top + br.height / 2 - vh / 2) * -0.15}px)`;
+  }
+  ticking = false;
+}
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+onScroll();
+
+/* ---------- Pó dourado no fundo ---------- */
+(() => {
+  const cv = document.getElementById('sparkles'), ctx = cv.getContext('2d');
+  let w, h, dpr, parts = [];
+  const N = innerWidth < 700 ? 26 : 48;
+  const colors = ['232,207,154', '201,160,99', '233,205,199', '255,255,255'];
+  function size() { dpr = Math.min(devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  function make(init) { return { x: Math.random() * w, y: init ? Math.random() * h : h + 10, r: Math.random() * 2.2 + .6, vy: Math.random() * .35 + .12, vx: (Math.random() - .5) * .2, ph: Math.random() * Math.PI * 2, c: colors[Math.random() * colors.length | 0] }; }
+  size(); addEventListener('resize', size);
+  for (let i = 0; i < N; i++) parts.push(make(true));
+  function draw(t) {
+    ctx.clearRect(0, 0, w, h);
+    for (const p of parts) {
+      p.y -= p.vy; p.x += p.vx + Math.sin(t / 2000 + p.ph) * .15;
+      if (p.y < -10) Object.assign(p, make(false));
+      const a = .35 + .35 * Math.sin(t / 700 + p.ph);
+      ctx.beginPath(); ctx.fillStyle = `rgba(${p.c},${a})`; ctx.shadowColor = `rgba(${p.c},.8)`; ctx.shadowBlur = 6;
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    }
+    if (!document.hidden) requestAnimationFrame(draw);
+  }
+  if (reduce) { draw(0); return; }
+  requestAnimationFrame(draw);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) requestAnimationFrame(draw); });
+})();
+</script>
+</body>
+</html>
